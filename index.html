@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curso Online: Biología y Conservación de Tortugas Marinas del Mediterráneo | Xaloc Mar</title>
+  <meta name="description" content="Más de 16 horas con los mejores expertos del Mediterráneo. Aprende biología, conservación, seguimiento satélite y cirugía. Certificado incluido. Solo 92€.">
+  <meta property="og:title" content="Curso Online Tortugas Marinas del Mediterráneo — Xaloc Mar">
+  <meta property="og:description" content="+16h de contenido · 13 expertos · 3ª edición · 92€. El curso más completo sobre tortugas marinas en habla hispana.">
+  <meta property="og:image" content="https://cursos.xalocmar.org/wp-content/uploads/2023/02/landing-curso-xaloc1.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="https://xalocmar.org/wp-content/uploads/2025/10/cropped-Logo_nuevo_Xaloc_alargado_NEGRO_sinfondo-scaled-1-32x32.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================
+   VARIABLES & RESET
+========================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --deep:       #08131f;
+  --ocean:      #0d2b4e;
+  --mid:        #1a4a7a;
+  --bright:     #1b8fa8;
+  --foam:       #4dc9d8;
+  --foam-light: #a8eaf0;
+  --sand:       #c9a96e;
+  --dune:       #f0e2c4;
+  --white:      #ffffff;
+  --off:        #f5f8fa;
+  --text:       #1a2332;
+  --muted:      #556070;
+  --border:     #e2e8f0;
+  --success:    #2ecc71;
+  --warning:    #f39c12;
+  --radius:     16px;
+  --shadow:     0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg:  0 20px 60px rgba(0,0,0,0.14);
+  --ease:       cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+/* ==========================================
+   UTILITIES
+========================================== */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.container--narrow { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--bright);
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4.5vw, 50px);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.section-title--white { color: var(--white); }
+
+.section-sub {
+  font-size: 17px;
+  color: var(--muted);
+  line-height: 1.75;
+  font-weight: 300;
+  margin-top: 14px;
+}
+
+.section-sub--white { color: rgba(255,255,255,.65); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ==========================================
+   STICKY BAR (aparece al hacer scroll)
+========================================== */
+#stickyBar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(8,19,31,.96);
+  backdrop-filter: blur(20px);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transform: translateY(-100%);
+  transition: transform .4s var(--ease);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+#stickyBar.visible { transform: none; }
+.sticky-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sticky-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.sticky-price s { color: rgba(255,255,255,.4); font-size: 14px; }
+.sticky-price strong { color: var(--foam); font-size: 20px; font-weight: 800; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition: all .3s var(--ease);
+  white-space: nowrap;
+}
+.btn--primary {
+  background: linear-gradient(135deg, var(--foam), var(--bright));
+  color: white;
+  box-shadow: 0 8px 24px rgba(29,143,168,.35);
+}
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(29,143,168,.45);
+}
+.btn--cta {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+  color: white;
+  font-size: 18px;
+  padding: 20px 44px;
+  border-radius: 60px;
+  box-shadow: 0 10px 30px rgba(243,156,18,.4);
+  letter-spacing: .01em;
+}
+.btn--cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(243,156,18,.5);
+}
+.btn--outline {
+  background: transparent;
+  color: var(--foam);
+  border: 2px solid var(--foam);
+}
+.btn--outline:hover {
+  background: rgba(77,201,216,.1);
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   HERO
+========================================== */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 0 80px;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://cursos.xalocmar.org/wp-content/uploads/2023/02/landing-curso-xaloc1.webp') center/cover;
+  transform: scale(1.04);
+  animation: slowZoom 12s ease-out forwards;
+}
+@keyframes slowZoom { to { transform: scale(1); } }
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(8,19,31,.92) 0%, rgba(13,43,78,.75) 60%, rgba(8,19,31,.6) 100%);
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 60px;
+  align-items: center;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(77,201,216,.15);
+  border: 1px solid rgba(77,201,216,.3);
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foam);
+  letter-spacing: .05em;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp .8s .2s forwards;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5.5vw, 64px);
+  font-weight: 900;
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 22px;
+  opacity: 0;
+  animation: fadeUp .8s .4s forwards;
+}
+.hero-title em { color: var(--foam); font-style: italic; }
+.hero-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,.72);
+  line-height: 1.7;
+  font-weight: 300;
+  max-width: 540px;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp .8s .6s forwards;
+}
+.hero-facts {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp .8s .8s forwards;
+}
+.hero-fact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,.8);
+  font-size: 14px;
+  font-weight: 500;
+}
+.hero-fact-icon {
+  width: 34px; height: 34px;
+  background: rgba(77,201,216,.15);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* Price card */
+.price-card {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,.4);
+  opacity: 0;
+  animation: fadeLeft .9s .5s forwards;
+  flex-shrink: 0;
+}
+.price-card-header {
+  background: linear-gradient(135deg, var(--ocean), var(--mid));
+  padding: 28px 32px 24px;
+  text-align: center;
+  position: relative;
+}
+.price-card-edition {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--foam);
+  margin-bottom: 12px;
+}
+.price-card-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: white;
+  line-height: 1.4;
+}
+.price-discount-badge {
+  position: absolute;
+  top: -1px; right: -1px;
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  padding: 6px 14px;
+  border-radius: 0 24px 0 14px;
+}
+.price-card-body { padding: 28px 32px 32px; }
+.price-old {
+  text-align: center;
+  font-size: 20px;
+  color: var(--muted);
+  text-decoration: line-through;
+  margin-bottom: 4px;
+}
+.price-new {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.price-new span { font-size: 32px; vertical-align: top; margin-top: 10px; display: inline-block; }
+.price-save {
+  text-align: center;
+  font-size: 13px;
+  color: var(--success);
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+.price-includes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 20px;
+  background: var(--off);
+  border-radius: 12px;
+}
+.price-include-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.4;
+}
+.pi-check {
+  color: var(--success);
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.price-guarantee {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   TRUST BAR
+========================================== */
+#trustBar {
+  background: var(--off);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 28px 0;
+}
+.trust-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 36px;
+  border-right: 1px solid var(--border);
+  flex: 1;
+  min-width: 140px;
+}
+.trust-item:last-child { border-right: none; }
+.trust-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--ocean);
+  line-height: 1;
+}
+.trust-label { font-size: 13px; color: var(--muted); margin-top: 4px; text-align: center; }
+
+/* ==========================================
+   PARA QUIÉN ES
+========================================== */
+#para-quien { padding: 100px 0; }
+.quien-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+.quien-card {
+  padding: 36px 28px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: white;
+  transition: all .3s var(--ease);
+}
+.quien-card:hover {
+  border-color: var(--foam);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.quien-icon { font-size: 40px; margin-bottom: 18px; }
+.quien-title {
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.quien-text { font-size: 15px; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+/* ==========================================
+   QUÉ APRENDERÁS
+========================================== */
+#que-aprenderas {
+  background: linear-gradient(180deg, var(--off) 0%, white 100%);
+  padding: 100px 0;
+}
+.curriculum-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-top: 56px;
+}
+.curriculum-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  transition: background .2s;
+}
+.curriculum-item:nth-child(even) { border-right: none; }
+.curriculum-item:nth-last-child(-n+2) { border-bottom: none; }
+.curriculum-item:hover { background: #f0fbfc; }
+.ci-num {
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--ocean), var(--mid));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: white;
+  margin-top: 2px;
+}
+.ci-text { flex: 1; }
+.ci-title { font-weight: 600; font-size: 14px; color: var(--text); line-height: 1.4; margin-bottom: 3px; }
+.ci-speaker { font-size: 12px; color: var(--muted); }
+
+/* ==========================================
+   PROFESORES
+========================================== */
+#profesores {
+  background: var(--deep);
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+#profesores::before {
+  content: '';
+  position: absolute;
+  top: -300px; right: -200px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(29,143,168,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.professors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+.prof-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all .35s var(--ease);
+}
+.prof-card:hover {
+  background: rgba(77,201,216,.07);
+  border-color: rgba(77,201,216,.22);
+  transform: translateY(-4px);
+}
+.prof-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+  filter: grayscale(30%);
+  transition: filter .3s;
+}
+.prof-card:hover .prof-photo { filter: grayscale(0%); }
+.prof-info { padding: 18px 16px; }
+.prof-name { font-weight: 700; font-size: 15px; color: white; margin-bottom: 4px; }
+.prof-role { font-size: 12px; color: var(--foam); font-weight: 600; margin-bottom: 8px; }
+.prof-bio { font-size: 12px; color: rgba(255,255,255,.5); line-height: 1.55; font-weight: 300; }
+
+/* ==========================================
+   ENTIDADES PARTICIPANTES
+========================================== */
+#entidades {
+  padding: 70px 0;
+  background: var(--off);
+  border-top: 1px solid var(--border);
+}
+.entidades-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 40px;
+}
+.entidad-logo {
+  height: 48px;
+  object-fit: contain;
+  filter: grayscale(100%) opacity(50%);
+  transition: all .3s;
+}
+.entidad-logo:hover { filter: grayscale(0%) opacity(100%); transform: scale(1.05); }
+
+/* ==========================================
+   QUÉ INCLUYE
+========================================== */
+#que-incluye { padding: 100px 0; }
+.incluye-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+.incluye-card {
+  padding: 36px 28px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--ocean), var(--mid));
+  color: white;
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s;
+}
+.incluye-card::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; right: -30px;
+  width: 120px; height: 120px;
+  background: rgba(255,255,255,.04);
+  border-radius: 50%;
+}
+.incluye-card:hover { transform: translateY(-4px); }
+.incluye-icon { font-size: 44px; margin-bottom: 20px; }
+.incluye-title { font-weight: 700; font-size: 18px; margin-bottom: 10px; }
+.incluye-text { font-size: 14px; color: rgba(255,255,255,.68); line-height: 1.65; font-weight: 300; }
+
+/* ==========================================
+   TESTIMONIOS
+========================================== */
+#testimonios {
+  background: var(--off);
+  padding: 100px 0;
+}
+.testimonios-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+.testimonio-card {
+  background: white;
+  border-radius: 20px;
+  padding: 32px 28px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.testimonio-stars { font-size: 18px; margin-bottom: 16px; color: var(--warning); }
+.testimonio-text {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+  font-style: italic;
+  margin-bottom: 24px;
+}
+.testimonio-text::before { content: '"'; font-size: 48px; font-family: Georgia; color: var(--foam-light); line-height: 0; vertical-align: -18px; margin-right: 4px; }
+.testimonio-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.author-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ocean), var(--foam));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  color: white;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.author-name { font-weight: 700; font-size: 15px; color: var(--text); }
+.author-role { font-size: 13px; color: var(--muted); }
+
+/* ==========================================
+   FAQ
+========================================== */
+#faq { padding: 100px 0; }
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 56px;
+}
+.faq-item {
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.faq-item.open { border-color: var(--foam); }
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 26px;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  gap: 16px;
+}
+.faq-icon {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  background: var(--off);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  color: var(--bright);
+  font-weight: 300;
+  transition: transform .3s, background .3s;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); background: var(--foam); color: white; }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s var(--ease), padding .3s;
+  padding: 0 26px;
+}
+.faq-answer p {
+  padding-bottom: 22px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+/* ==========================================
+   BENEFICIOS (donde van los fondos)
+========================================== */
+#beneficios {
+  background: linear-gradient(135deg, var(--ocean) 0%, var(--deep) 100%);
+  padding: 90px 0;
+  position: relative;
+  overflow: hidden;
+}
+.beneficios-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+.beneficios-img {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0,0,0,.4);
+}
+.beneficios-img img { width: 100%; height: 360px; object-fit: cover; }
+.beneficios-text p { color: rgba(255,255,255,.65); font-size: 16px; line-height: 1.75; font-weight: 300; margin-top: 20px; }
+.beneficios-list {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.bene-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  transition: all .3s;
+}
+.bene-item:hover { background: rgba(77,201,216,.1); border-color: rgba(77,201,216,.2); }
+.bene-icon { font-size: 24px; flex-shrink: 0; }
+.bene-text strong { display: block; color: white; font-size: 15px; margin-bottom: 4px; }
+.bene-text span { color: rgba(255,255,255,.5); font-size: 13px; line-height: 1.5; }
+
+/* ==========================================
+   CTA FINAL
+========================================== */
+#cta-final {
+  padding: 120px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#cta-final::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(29,143,168,.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+.cta-final-inner { position: relative; }
+.cta-final-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.cta-final-sub {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto 48px;
+  font-weight: 300;
+}
+.cta-price-block {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--off);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 36px;
+  margin-bottom: 32px;
+}
+.cta-price-old { font-size: 20px; color: var(--muted); text-decoration: line-through; }
+.cta-price-new {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1;
+}
+.cta-price-badge {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 50px;
+}
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.cta-sub-note {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+footer {
+  background: var(--deep);
+  padding: 40px 24px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+.footer-logo { height: 28px; filter: brightness(0) invert(1) opacity(.5); margin: 0 auto 14px; }
+.footer-text { font-size: 13px; color: rgba(255,255,255,.3); line-height: 1.7; }
+.footer-links { margin-top: 12px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.footer-links a { font-size: 13px; color: rgba(255,255,255,.35); transition: color .2s; }
+.footer-links a:hover { color: var(--foam); }
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .price-card { max-width: 440px; }
+  .professors-grid { grid-template-columns: repeat(3, 1fr); }
+  .curriculum-list { grid-template-columns: 1fr; }
+  .curriculum-item { border-right: none !important; }
+  .curriculum-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+  .curriculum-item:last-child { border-bottom: none; }
+  .beneficios-inner { grid-template-columns: 1fr; gap: 40px; }
+}
+
+@media (max-width: 768px) {
+  #stickyBar .sticky-title { display: none; }
+  .quien-grid { grid-template-columns: 1fr; }
+  .incluye-grid { grid-template-columns: 1fr; }
+  .testimonios-grid { grid-template-columns: 1fr; }
+  .professors-grid { grid-template-columns: repeat(2, 1fr); }
+  .trust-item { padding: 12px 20px; min-width: 120px; }
+  .cta-price-block { flex-direction: column; gap: 8px; }
+  .entidades-grid { gap: 16px; }
+}
+
+@media (max-width: 480px) {
+  .professors-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .hero-facts { gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     STICKY BAR
+============================================ -->
+<div id="stickyBar">
+  <span class="sticky-title">Curso: Biología y Conservación de Tortugas Marinas del Mediterráneo</span>
+  <div class="sticky-price">
+    <s>115€</s>
+    <strong>92€</strong>
+  </div>
+  <a href="#cta-final" class="btn btn--primary">Acceder al curso →</a>
+</div>
+
+<!-- ============================================
+     HERO
+============================================ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge">🐢 III Edición · Curso online grabado</div>
+        <h1 class="hero-title">
+          El curso más completo sobre<br>
+          <em>tortugas marinas</em><br>del Mediterráneo
+        </h1>
+        <p class="hero-sub">
+          Más de 16 horas de contenido con los investigadores y conservacionistas que trabajan
+          cada día en el mar. Biología, genética, cirugía, seguimiento satélite y mucho más.
+          A tu ritmo, desde donde quieras.
+        </p>
+        <div class="hero-facts">
+          <div class="hero-fact">
+            <div class="hero-fact-icon">🎓</div>
+            <span>13 expertos de élite</span>
+          </div>
+          <div class="hero-fact">
+            <div class="hero-fact-icon">⏱️</div>
+            <span>+16 horas de contenido</span>
+          </div>
+          <div class="hero-fact">
+            <div class="hero-fact-icon">📜</div>
+            <span>Diploma certificado</span>
+          </div>
+          <div class="hero-fact">
+            <div class="hero-fact-icon">♾️</div>
+            <span>Acceso de por vida</span>
+          </div>
+        </div>
+        <a href="#cta-final" class="btn btn--cta" style="display:inline-flex">
+          🐢 Quiero empezar ahora — 92€
+        </a>
+        <p style="margin-top:16px; color:rgba(255,255,255,.45); font-size:13px;">
+          💳 Pago seguro · 100% de beneficios a conservación · Acceso inmediato
+        </p>
+      </div>
+
+      <div class="price-card">
+        <div class="price-card-header">
+          <div class="price-discount-badge">-20% OFF</div>
+          <div class="price-card-edition">III Edición 2023</div>
+          <div class="price-card-title">Especialización en Biología y Conservación de Tortugas Marinas del Mediterráneo</div>
+        </div>
+        <div class="price-card-body">
+          <div class="price-old">115€</div>
+          <div class="price-new"><span>€</span>92</div>
+          <div class="price-save">✅ Ahorras 23€ — oferta por tiempo limitado</div>
+
+          <div class="price-includes">
+            <div class="price-include-item">
+              <span class="pi-check">✓</span>
+              <span>+16h de vídeo con 13 expertos</span>
+            </div>
+            <div class="price-include-item">
+              <span class="pi-check">✓</span>
+              <span>Guía de tortugas marinas del Mediterráneo</span>
+            </div>
+            <div class="price-include-item">
+              <span class="pi-check">✓</span>
+              <span>Bibliografía científica recomendada</span>
+            </div>
+            <div class="price-include-item">
+              <span class="pi-check">✓</span>
+              <span>Comunidad privada de alumnos</span>
+            </div>
+            <div class="price-include-item">
+              <span class="pi-check">✓</span>
+              <span>Diploma oficial firmado</span>
+            </div>
+            <div class="price-include-item">
+              <span class="pi-check">✓</span>
+              <span>Acceso de por vida al contenido</span>
+            </div>
+          </div>
+
+          <a href="#cta-final" class="btn btn--cta" style="width:100%; font-size:16px; padding:18px 28px;">
+            Acceder al curso →
+          </a>
+          <p class="price-guarantee">🔒 Pago seguro · 100% de beneficios a conservación</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     TRUST BAR
+============================================ -->
+<section id="trustBar">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="trust-item reveal">
+        <div class="trust-num">+16h</div>
+        <div class="trust-label">de contenido en vídeo</div>
+      </div>
+      <div class="trust-item reveal" style="transition-delay:.1s">
+        <div class="trust-num">13</div>
+        <div class="trust-label">expertos e investigadores</div>
+      </div>
+      <div class="trust-item reveal" style="transition-delay:.2s">
+        <div class="trust-num">3ª</div>
+        <div class="trust-label">edición del curso</div>
+      </div>
+      <div class="trust-item reveal" style="transition-delay:.3s">
+        <div class="trust-num">5</div>
+        <div class="trust-label">universidades participantes</div>
+      </div>
+      <div class="trust-item reveal" style="transition-delay:.4s">
+        <div class="trust-num">100%</div>
+        <div class="trust-label">beneficios a conservación</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     PARA QUIÉN ES
+============================================ -->
+<section id="para-quien">
+  <div class="container">
+    <div class="section-header container--narrow reveal" style="text-align:center">
+      <p class="tag">Este curso es para ti si…</p>
+      <h2 class="section-title">No necesitas ser experto<br>para convertirte en uno</h2>
+      <p class="section-sub">
+        El curso comienza desde cero — biología básica — y escala hasta temas altamente técnicos
+        como parasitología, estudios genéticos o cirugías en tortugas vivas. Da igual tu punto de partida.
+      </p>
+    </div>
+
+    <div class="quien-grid">
+      <div class="quien-card reveal" style="transition-delay:.05s">
+        <div class="quien-icon">🎓</div>
+        <h3 class="quien-title">Estudiante universitario</h3>
+        <p class="quien-text">Ciencias del Mar, Biología Marina, Veterinaria, Medio Ambiente... Complementa tu formación con casos reales y contactos del sector.</p>
+      </div>
+      <div class="quien-card reveal" style="transition-delay:.15s">
+        <div class="quien-icon">🔬</div>
+        <h3 class="quien-title">Profesional de conservación</h3>
+        <p class="quien-text">Ya trabajas en el sector y quieres profundizar. Nuevas técnicas, proyectos internacionales y las últimas investigaciones del Mediterráneo.</p>
+      </div>
+      <div class="quien-card reveal" style="transition-delay:.25s">
+        <div class="quien-icon">🐢</div>
+        <h3 class="quien-title">Apasionado del mar</h3>
+        <p class="quien-text">Las tortugas te fascinan y quieres ir más allá de lo superficial. Este curso te convierte en alguien que de verdad sabe de qué habla.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     TEMARIO
+============================================ -->
+<section id="que-aprenderas">
+  <div class="container">
+    <div class="section-header container--narrow reveal" style="text-align:center">
+      <p class="tag">Temario completo</p>
+      <h2 class="section-title">16 módulos.<br>Un universo entero.</h2>
+      <p class="section-sub">
+        Desde la biología básica de la especie hasta cirugías en animales vivos.
+        Cada módulo lo imparte el investigador o profesional que más sabe de ese tema en España.
+      </p>
+    </div>
+
+    <div class="curriculum-list reveal" style="transition-delay:.1s">
+      <div class="curriculum-item">
+        <div class="ci-num">01</div>
+        <div class="ci-text">
+          <div class="ci-title">Bienvenida e introducción al curso</div>
+          <div class="ci-speaker">Alejandro Jiménez · Xaloc</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">02</div>
+        <div class="ci-text">
+          <div class="ci-title">Biología y ecología de tortugas marinas del Mediterráneo</div>
+          <div class="ci-speaker">Jesús Tomás · Universitat de València</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">03</div>
+        <div class="ci-text">
+          <div class="ci-title">Anidación: estudios en playas, conservación y manejo de puestas</div>
+          <div class="ci-speaker">Jesús Tomás · Universitat de València</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">04</div>
+        <div class="ci-text">
+          <div class="ci-title">Life MedTurtles: referente europeo en conservación</div>
+          <div class="ci-speaker">Jesús Tomás · Universitat de València</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">05</div>
+        <div class="ci-text">
+          <div class="ci-title">Campañas de divulgación: Campamento Tortuga y Alerta Tortuga</div>
+          <div class="ci-speaker">Carles Gago · Xaloc</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">06</div>
+        <div class="ci-text">
+          <div class="ci-title">Caretta a la Vista: campaña de concienciación</div>
+          <div class="ci-speaker">Elena Abella Pérez · Universitat de Vic</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">07</div>
+        <div class="ci-text">
+          <div class="ci-title">Problemática en el Mediterráneo: causas de entrada en la Red de Varamientos</div>
+          <div class="ci-speaker">Ohiana Revuelta · Universitat de València</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">08</div>
+        <div class="ci-text">
+          <div class="ci-title">Estudios genéticos con tortugas marinas</div>
+          <div class="ci-speaker">Carlos Carreras · Universitat de Barcelona</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">09</div>
+        <div class="ci-text">
+          <div class="ci-title">Contaminación y microplásticos en tortugas bobas</div>
+          <div class="ci-speaker">Olga Novillo · Universitat de València</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">10</div>
+        <div class="ci-text">
+          <div class="ci-title">Nuevas tecnologías: monitorización electrónica e impactos humanos</div>
+          <div class="ci-speaker">David March · Universitat de València</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">11</div>
+        <div class="ci-text">
+          <div class="ci-title">Proyecto Jairo Med: protección de tortugas bobas en Italia</div>
+          <div class="ci-speaker">Richard Barreno · Sea Shepherd</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">12</div>
+        <div class="ci-text">
+          <div class="ci-title">Cirugía: amputaciones, caparazones rotos, ingesta de redes</div>
+          <div class="ci-speaker">Albert Bassols · Vetexsal</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">13</div>
+        <div class="ci-text">
+          <div class="ci-title">Gestión de puestas de tortugas marinas en Grecia</div>
+          <div class="ci-speaker">Sonia Doblado · Archelon</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">14</div>
+        <div class="ci-text">
+          <div class="ci-title">Interacción con pesquerías: captura accidental y soluciones</div>
+          <div class="ci-speaker">César Pérez · Asociación Chelonia</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">15</div>
+        <div class="ci-text">
+          <div class="ci-title">Epizoitos de tortugas marinas: el mundo marino en su caparazón</div>
+          <div class="ci-speaker">Sofía Ten · Universitat de València</div>
+        </div>
+      </div>
+      <div class="curriculum-item">
+        <div class="ci-num">16</div>
+        <div class="ci-text">
+          <div class="ci-title">Trabajo de campo con pescadores en la Comunitat Valenciana</div>
+          <div class="ci-speaker">Mar Izquierdo · UV · Juan Eymar · Xaloc</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     PROFESORES
+============================================ -->
+<section id="profesores">
+  <div class="container">
+    <div class="section-header container--narrow reveal" style="text-align:center">
+      <p class="tag" style="color:var(--foam)">El claustro</p>
+      <h2 class="section-title section-title--white">No son profesores.<br>Son los que hacen la ciencia.</h2>
+      <p class="section-sub section-sub--white">
+        Cada módulo lo imparte quien más sabe de ese tema en España y el Mediterráneo.
+        No teoría de libro: investigación en curso, proyectos reales, casos de campo.
+      </p>
+    </div>
+
+    <div class="professors-grid">
+      <div class="prof-card reveal" style="transition-delay:.05s">
+        <img class="prof-photo" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/JESUS.jpg" alt="Jesús Tomás" loading="lazy">
+        <div class="prof-info">
+          <div class="prof-name">Jesús Tomás</div>
+          <div class="prof-role">Universitat de València</div>
+          <div class="prof-bio">30 años de experiencia en tortugas marinas. Referente en biología, anidación y el proyecto Life MedTurtles.</div>
+        </div>
+      </div>
+      <div class="prof-card reveal" style="transition-delay:.1s">
+        <img class="prof-photo" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/CARLOS-CARRERAS.jpg" alt="Carlos Carreras" loading="lazy">
+        <div class="prof-info">
+          <div class="prof-name">Carlos Carreras</div>
+          <div class="prof-role">Universitat de Barcelona</div>
+          <div class="prof-bio">Prof. Doctor del Departamento de Genética. Referente en estudios genéticos de tortugas marinas.</div>
+        </div>
+      </div>
+      <div class="prof-card reveal" style="transition-delay:.15s">
+        <img class="prof-photo" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/OHIANA.jpg" alt="Ohiana Revuelta" loading="lazy">
+        <div class="prof-info">
+          <div class="prof-name">Ohiana Revuelta</div>
+          <div class="prof-role">Universitat de València</div>
+          <div class="prof-bio">Investigadora predoctoral. Especialista en amenazas a vertebrados marinos y la Red de Varamientos.</div>
+        </div>
+      </div>
+      <div class="prof-card reveal" style="transition-delay:.2s">
+        <img class="prof-photo" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/DAVID.jpg" alt="David March" loading="lazy">
+        <div class="prof-info">
+          <div class="prof-name">David March</div>
+          <div class="prof-role">Universitat de València</div>
+          <div class="prof-bio">Investigador Distinguido. Ecología espacial marina y monitorización electrónica de vertebrados.</div>
+        </div>
+      </div>
+      <div class="prof-card reveal" style="transition-delay:.25s">
+        <img class="prof-photo" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/OLGA.jpg" alt="Olga Novillo" loading="lazy">
+        <div class="prof-info">
+          <div class="prof-name">Olga Novillo</div>
+          <div class="prof-role">Universitat de València</div>
+          <div class="prof-bio">Bióloga marina especializada en microplásticos y contaminantes en tortugas bobas del Mediterráneo.</div>
+        </div>
+      </div>
+      <div class="prof-card reveal" style="transition-delay:.3s">
+        <img class="prof-photo" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/RICHARD.jpg" alt="Richard Barreno" loading="lazy">
+        <div class="prof-info">
+          <div class="prof-name">Richard Barreno</div>
+          <div class="prof-role">Sea Shepherd España</div>
+          <div class="prof-bio">Presidente de Sea Shepherd España. Proyecto Jairo Med: protección de tortugas en costas italianas.</div>
+        </div>
+      </div>
+      <div class="prof-card reveal" style="transition-delay:.35s">
+        <img class="prof-photo" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/albert.jpg" alt="Albert Bassols" loading="lazy">
+        <div class="prof-info">
+          <div class="prof-name">Albert Bassols</div>
+          <div class="prof-role">Vetexsal</div>
+          <div class="prof-bio">Veterinario experto en fauna salvaje y exótica. Cirugías en tortugas vivas: amputaciones, caparazones y más.</div>
+        </div>
+      </div>
+      <div class="prof-card reveal" style="transition-delay:.4s">
+        <img class="prof-photo" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/SONIA.jpg" alt="Sonia Doblado" loading="lazy">
+        <div class="prof-info">
+          <div class="prof-name">Sonia Doblado</div>
+          <div class="prof-role">Archelon, Grecia</div>
+          <div class="prof-bio">Investigadora FarFish H2020 y coordinadora de nidos en Archelon. Gestión de puestas en playas griegas.</div>
+        </div>
+      </div>
+      <div class="prof-card reveal" style="transition-delay:.45s">
+        <img class="prof-photo" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/CESAR.jpg" alt="César Pérez" loading="lazy">
+        <div class="prof-info">
+          <div class="prof-name">César Pérez</div>
+          <div class="prof-role">Asociación Chelonia</div>
+          <div class="prof-bio">Miembro fundador de Chelonia. Experto en captura accidental e interacción pesquerías–tortugas marinas.</div>
+        </div>
+      </div>
+      <div class="prof-card reveal" style="transition-delay:.5s">
+        <img class="prof-photo" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/CARLOS.jpg" alt="Carles Gago" loading="lazy">
+        <div class="prof-info">
+          <div class="prof-name">Carles Gago</div>
+          <div class="prof-role">Xaloc</div>
+          <div class="prof-bio">30+ años en proyectos de tortugas marinas. Campañas Campamento Tortuga y Alerta Tortuga.</div>
+        </div>
+      </div>
+      <div class="prof-card reveal" style="transition-delay:.55s">
+        <img class="prof-photo" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/JUAN.jpg" alt="Juan Eymar" loading="lazy">
+        <div class="prof-info">
+          <div class="prof-name">Juan Eymar</div>
+          <div class="prof-role">Xaloc</div>
+          <div class="prof-bio">30 años conservando tortugas en la costa valenciana. Responsable de campañas con el sector pesquero.</div>
+        </div>
+      </div>
+      <div class="prof-card reveal" style="transition-delay:.6s">
+        <img class="prof-photo" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/MAR.jpg" alt="Mar Izquierdo" loading="lazy">
+        <div class="prof-info">
+          <div class="prof-name">Mar Izquierdo</div>
+          <div class="prof-role">Universitat de València</div>
+          <div class="prof-bio">Graduada en Ciencias del Mar. Especializada en amenazas a vertebrados marinos y trabajo con pescadores.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ENTIDADES PARTICIPANTES
+============================================ -->
+<section id="entidades">
+  <div class="container">
+    <p class="tag reveal" style="text-align:center; display:block">Avalado por</p>
+    <div class="entidades-grid">
+      <img class="entidad-logo reveal" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/logo1.png" alt="Entidad participante" loading="lazy">
+      <img class="entidad-logo reveal" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/logo2.png" alt="Entidad participante" loading="lazy">
+      <img class="entidad-logo reveal" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/logos4.png" alt="Entidad participante" loading="lazy">
+      <img class="entidad-logo reveal" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/logos5.png" alt="Entidad participante" loading="lazy">
+      <img class="entidad-logo reveal" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/logos6.png" alt="Entidad participante" loading="lazy">
+      <img class="entidad-logo reveal" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/logos7.png" alt="Entidad participante" loading="lazy">
+      <img class="entidad-logo reveal" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/logos9.png" alt="Entidad participante" loading="lazy">
+      <img class="entidad-logo reveal" src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/logos10.png" alt="Entidad participante" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     QUÉ INCLUYE
+============================================ -->
+<section id="que-incluye">
+  <div class="container">
+    <div class="section-header container--narrow reveal" style="text-align:center">
+      <p class="tag">Incluido en el precio</p>
+      <h2 class="section-title">No solo un curso.<br>Un ecosistema completo.</h2>
+      <p class="section-sub">
+        Por 92€ no compras solo vídeos. Entras en una comunidad, recibes materiales
+        exclusivos y obtienes un diploma que certifica lo que sabes.
+      </p>
+    </div>
+
+    <div class="incluye-grid">
+      <div class="incluye-card reveal" style="transition-delay:.05s">
+        <div class="incluye-icon">📖</div>
+        <h3 class="incluye-title">Guía exclusiva de tortugas</h3>
+        <p class="incluye-text">Guía completa elaborada por Xaloc sobre las tortugas marinas que habitan el Mediterráneo. Tu referencia de consulta para siempre.</p>
+      </div>
+      <div class="incluye-card reveal" style="transition-delay:.15s">
+        <div class="incluye-icon">📚</div>
+        <h3 class="incluye-title">Bibliografía científica curada</h3>
+        <p class="incluye-text">Estudios, papers y lecturas recomendadas por cada ponente para que puedas profundizar exactamente donde más te interese.</p>
+      </div>
+      <div class="incluye-card reveal" style="transition-delay:.25s">
+        <div class="incluye-icon">👥</div>
+        <h3 class="incluye-title">Comunidad privada de alumnos</h3>
+        <p class="incluye-text">Acceso a un grupo exclusivo donde se comparten noticias, proyectos, e-books, webinars, oportunidades laborales y voluntariados.</p>
+      </div>
+      <div class="incluye-card reveal" style="transition-delay:.35s">
+        <div class="incluye-icon">🔬</div>
+        <h3 class="incluye-title">Participa en proyectos reales</h3>
+        <p class="incluye-text">Como alumno, puedes contribuir directamente a los proyectos de conservación de Xaloc aportando ideas y conocimientos del curso.</p>
+      </div>
+      <div class="incluye-card reveal" style="transition-delay:.45s">
+        <div class="incluye-icon">📜</div>
+        <h3 class="incluye-title">Diploma oficial certificado</h3>
+        <p class="incluye-text">Diploma que acredita tu formación, con las materias tratadas y la firma de los coordinadores del curso. Válido para tu CV.</p>
+      </div>
+      <div class="incluye-card reveal" style="transition-delay:.55s">
+        <div class="incluye-icon">♾️</div>
+        <h3 class="incluye-title">Acceso de por vida</h3>
+        <p class="incluye-text">El contenido es tuyo para siempre. Vuelve a los módulos cuando quieras y accede a las actualizaciones futuras sin coste adicional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     TESTIMONIOS
+============================================ -->
+<section id="testimonios">
+  <div class="container">
+    <div class="section-header container--narrow reveal" style="text-align:center">
+      <p class="tag">Lo que dicen nuestros alumnos</p>
+      <h2 class="section-title">Laia, Ángela y Paula<br>ya lo saben. Tú, ¿qué esperas?</h2>
+    </div>
+
+    <div class="testimonios-grid">
+      <div class="testimonio-card reveal" style="transition-delay:.05s">
+        <div class="testimonio-stars">★★★★★</div>
+        <p class="testimonio-text">
+          Llevaba años queriendo formarme en conservación marina y no encontraba nada serio en español.
+          Este curso es exactamente lo que buscaba: rigor científico real, ponentes que investigan de verdad
+          y un contenido que puedes aplicar desde el primer día.
+        </p>
+        <div class="testimonio-author">
+          <div class="author-avatar">L</div>
+          <div>
+            <div class="author-name">Laia M.</div>
+            <div class="author-role">Estudiante de Biología Marina</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonio-card reveal" style="transition-delay:.15s">
+        <div class="testimonio-stars">★★★★★</div>
+        <p class="testimonio-text">
+          Trabajo como técnica de medio ambiente y el módulo de interacción con pesquerías me abrió
+          los ojos completamente. Nunca había encontrado esa perspectiva tan práctica y actualizada.
+          Lo recomiendo sin dudar a cualquier profesional del sector.
+        </p>
+        <div class="testimonio-author">
+          <div class="author-avatar">Á</div>
+          <div>
+            <div class="author-name">Ángela R.</div>
+            <div class="author-role">Técnica de Medio Ambiente</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonio-card reveal" style="transition-delay:.25s">
+        <div class="testimonio-stars">★★★★★</div>
+        <p class="testimonio-text">
+          Me sorprendió la calidad del contenido por ese precio. El módulo de cirugía en tortugas
+          vivas es impresionante — cosas que no encontrarías en ningún otro curso online en habla hispana.
+          La comunidad privada sigue activa y es muy valiosa.
+        </p>
+        <div class="testimonio-author">
+          <div class="author-avatar">P</div>
+          <div>
+            <div class="author-name">Paula V.</div>
+            <div class="author-role">Voluntaria y estudiante de Veterinaria</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FAQ
+============================================ -->
+<section id="faq">
+  <div class="container--narrow">
+    <div class="section-header reveal" style="text-align:center">
+      <p class="tag">Preguntas frecuentes</p>
+      <h2 class="section-title">Todo lo que necesitas<br>saber antes de empezar</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Necesito conocimientos previos sobre tortugas marinas?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>No. El curso comienza desde una fase introductoria completa y escala gradualmente hasta contenidos muy técnicos como genética, parasitología o cirugías. Si eres principiante, tendrás la base sólida. Si ya tienes experiencia, los módulos avanzados te aportarán perspectivas nuevas.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Cuánto tiempo tengo para completar el curso?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Acceso de por vida desde el momento de la compra. No hay plazos ni caducidad. Puedes ir a tu ritmo y volver a los módulos todas las veces que quieras.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Cómo recibo el diploma al finalizar?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Al completar el curso recibirás un diploma oficial digital firmado por los coordinadores de Xaloc, con las materias tratadas y las horas lectivas. Es un documento válido para incluir en tu currículum y portfolio profesional.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿A dónde van los beneficios del curso?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>El 100% de los beneficios se destina íntegramente a financiar las campañas <strong>Alerta Tortuga</strong> — que alcanza más de un millón de personas al año — y el <strong>Campamento Tortuga</strong>, donde montamos guardias de 24 horas para proteger nidos hasta que eclosionen y las crías lleguen al mar.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Cómo accedo a la comunidad privada de alumnos?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Al comprar el curso recibirás un enlace de acceso al grupo privado. Allí encontrarás a los alumnos de las tres ediciones, noticias del mundo de las tortugas, oportunidades de voluntariado, e-books exclusivos y posibles webinars adicionales.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿El curso es apto para menores de edad?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Sí. El contenido es adecuado para cualquier persona mayor de 14 años con interés en la conservación marina. Algunos módulos técnicos (cirugía, parasitología) pueden requerir madurez básica, pero están explicados con rigor didáctico y sin contenido inapropiado.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Tengo dudas? ¿Puedo contactar con Xaloc antes de comprar?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          <p>Por supuesto. Escríbenos a <strong>xaloc@xalocmar.org</strong> o llámanos al <strong>+34 621 386 213</strong>. También puedes enviarnos un WhatsApp y te responderemos lo antes posible.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     DONDE VAN LOS BENEFICIOS
+============================================ -->
+<section id="beneficios">
+  <div class="container">
+    <div class="beneficios-inner">
+      <div class="beneficios-img reveal">
+        <img src="https://cursos.xalocmar.org/wp-content/uploads/2023/02/campamento.webp"
+             alt="Campamento Tortuga - Voluntarios de Xaloc Mar custodiando un nido"
+             loading="lazy">
+      </div>
+      <div class="beneficios-text reveal" style="transition-delay:.15s">
+        <p class="tag" style="color:var(--foam)">Transparencia total</p>
+        <h2 class="section-title section-title--white">Tu 92€ tiene<br>nombre en el mar</h2>
+        <p>
+          Xaloc es una ONG sin ánimo de lucro. Cada euro que paga este curso
+          va directo al campo: a custodiar nidos, a alertar a pescadores y a llegar
+          a millones de personas que quizás nunca sepan que una tortuga pasó por su playa.
+        </p>
+        <div class="beneficios-list">
+          <div class="bene-item">
+            <div class="bene-icon">🚨</div>
+            <div class="bene-text">
+              <strong>Alerta Tortuga</strong>
+              <span>Campaña que llega a +1 millón de personas al año alertando sobre la posibilidad de ver una tortuga marina anidando en la costa.</span>
+            </div>
+          </div>
+          <div class="bene-item">
+            <div class="bene-icon">⛺</div>
+            <div class="bene-text">
+              <strong>Campamento Tortuga</strong>
+              <span>Cuando aparece un nido en la Comunitat Valenciana, montamos guardias de 24h hasta que las crías eclosionan y llegan al mar a salvo.</span>
+            </div>
+          </div>
+          <div class="bene-item">
+            <div class="bene-icon">🔬</div>
+            <div class="bene-text">
+              <strong>Investigación y conservación directa</strong>
+              <span>Financiamos el trabajo de campo de los mismos investigadores que enseñan en el curso. El círculo se cierra.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CTA FINAL
+============================================ -->
+<section id="cta-final">
+  <div class="container">
+    <div class="cta-final-inner">
+      <h2 class="cta-final-title reveal">
+        Estás a un clic de saber<br>
+        todo sobre las tortugas<br>
+        marinas del Mediterráneo.
+      </h2>
+      <p class="cta-final-sub reveal" style="transition-delay:.1s">
+        Más de 16 horas. 13 expertos. Una comunidad.
+        Y el 100% de lo que pagas vuelve al mar.
+        ¿Qué esperas?
+      </p>
+
+      <div class="cta-price-block reveal" style="transition-delay:.2s">
+        <div class="cta-price-old">115€</div>
+        <div class="cta-price-new">92€</div>
+        <div class="cta-price-badge">-20% OFF</div>
+      </div>
+
+      <div class="cta-actions reveal" style="transition-delay:.3s">
+        <a href="mailto:xaloc@xalocmar.org?subject=Quiero%20acceder%20al%20curso%20de%20tortugas%20marinas"
+           class="btn btn--cta">
+          🐢 Quiero empezar ahora — 92€
+        </a>
+        <p class="cta-sub-note">
+          🔒 Pago 100% seguro &nbsp;·&nbsp; ✅ Acceso inmediato &nbsp;·&nbsp; 📜 Diploma incluido
+        </p>
+        <p class="cta-sub-note" style="color:var(--success); font-weight:600">
+          💚 El 100% de los beneficios va a conservación de tortugas marinas
+        </p>
+      </div>
+
+      <!-- Mini trust section -->
+      <div style="margin-top:60px; padding-top:40px; border-top:1px solid var(--border); display:flex; gap:40px; justify-content:center; flex-wrap:wrap" class="reveal" style="transition-delay:.4s">
+        <div style="text-align:center">
+          <div style="font-size:32px; margin-bottom:6px">🏛️</div>
+          <div style="font-size:13px; color:var(--muted)">5 universidades<br>participantes</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:32px; margin-bottom:6px">🌍</div>
+          <div style="font-size:13px; color:var(--muted)">Expertos de España,<br>Italia y Grecia</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:32px; margin-bottom:6px">🐢</div>
+          <div style="font-size:13px; color:var(--muted)">Xaloc: +15 años<br>en conservación marina</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:32px; margin-bottom:6px">📜</div>
+          <div style="font-size:13px; color:var(--muted)">Diploma oficial<br>firmado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+============================================ -->
+<footer>
+  <img class="footer-logo"
+       src="https://xalocmar.org/wp-content/uploads/2025/10/Logo_nuevo_Xaloc_alargado_NEGRO_sinfondo-scaled-300x138.webp"
+       alt="Xaloc Mar">
+  <p class="footer-text">
+    © 2025 Xaloc Mar · ONG sin ánimo de lucro · Valencia, España<br>
+    El 100% de los beneficios de este curso financian proyectos de conservación de tortugas marinas.
+  </p>
+  <div class="footer-links">
+    <a href="https://xalocmar.org">xalocmar.org</a>
+    <a href="mailto:xaloc@xalocmar.org">xaloc@xalocmar.org</a>
+    <a href="tel:+34621386213">+34 621 386 213</a>
+    <a href="https://xalocmar.org/aviso-legal">Aviso legal</a>
+    <a href="https://xalocmar.org/privacidad">Privacidad</a>
+  </div>
+</footer>
+
+<!-- ============================================
+     JAVASCRIPT
+============================================ -->
+<script>
+  // Sticky bar
+  const stickyBar = document.getElementById('stickyBar');
+  window.addEventListener('scroll', () => {
+    stickyBar.classList.toggle('visible', window.scrollY > window.innerHeight * 0.6);
+  });
+
+  // Reveal on scroll
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+    // Cierra todos
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-answer').style.maxHeight = '0';
+    });
+    // Abre el clicado si estaba cerrado
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 70;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
